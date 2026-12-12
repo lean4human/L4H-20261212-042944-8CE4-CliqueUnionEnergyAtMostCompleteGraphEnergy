@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A singleton fibre contributes an isolated vertex, multiple fibres may have the same order, and an empty carrier has no nonempty fibres.",
+      "clause": "clique-union-domain",
+      "conclusion": "Every graph of the source class occurs as a label graph, and every such label graph belongs to the finite clique union class.",
+      "definitions": "Each nonempty fibre forms a complete connected component because distinct vertices of the same label are adjacent and different fibres have no edges between them.",
+      "dependencies": "The finite vertex type supplies the vertex set. The target constructs a simple graph directly from equal labels and distinct endpoints.",
+      "hypotheses": "Each complete graph copy in the paper has positive order and its own label. A positive multiplicity is represented by that many distinct fibres.",
+      "nonvacuity": "A constant label on a nonempty carrier realizes one complete component. Separate labels realize disconnected clique unions.",
+      "quantifiers": "The target ranges over every finite vertex type and every labelling by components, with the components indexed by the labels attained.",
+      "scope_and_credit": "This is the graph class of Nath, Fasfous, Das, and Shang, Section Four, Conjecture Three, with the complete graph copy notation from Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton components count toward the total. An empty carrier gives the complete graph on zero vertices.",
+      "clause": "vertex-count",
+      "conclusion": "The comparison graph is complete and has exactly the total number of vertices counted in the clique union.",
+      "definitions": "The order of the union counts every vertex in every copy, giving the sum of multiplicity times component order over the groups.",
+      "dependencies": "The finite type determines the carrier and its cardinality. The top simple graph supplies all edges between distinct vertices on that carrier.",
+      "hypotheses": "Both graphs are simple graphs on the same finite type, including vertices that are isolated in the graph on the left.",
+      "nonvacuity": "A triangle and one singleton give a graph on four vertices and use the complete graph on four vertices as the benchmark.",
+      "quantifiers": "Each finite vertex type fixes the total vertex count for every labelling on that type.",
+      "scope_and_credit": "The same-order comparison is part of Nath and coauthors’ definition of CN hyperenergeticity in Section One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated vertex gives a zero row and column. The empty matrix has no entries, and the single entry for a one-vertex graph is zero.",
+      "clause": "cn-matrix",
+      "conclusion": "The resulting entries define the real symmetric common-neighborhood matrix whose eigenvalues are used in the conjecture.",
+      "definitions": "The diagonal is zero. For distinct endpoints, the entry is the real-valued count of vertices adjacent to both endpoints and distinct from both.",
+      "dependencies": "The target enumerates the finite vertex type, counts the filtered common neighbors, casts the count to the reals, and establishes Hermitian symmetry.",
+      "hypotheses": "The graph is simple, so explicit endpoint exclusions agree with the intersection of neighbor sets because adjacency has no loops.",
+      "nonvacuity": "Two distinct vertices of a triangle share precisely the third vertex as a neighbor, so the corresponding entry is one.",
+      "quantifiers": "The matrix entry rule applies to every ordered pair of vertices of any finite simple graph.",
+      "scope_and_credit": "Nath and coauthors’ entrywise definition and their adjacency-square minus degree-matrix identity in Section One both give a zero diagonal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty spectrum has sum zero, and eigenvalues equal to zero contribute zero, including those from isolated vertices.",
+      "clause": "cn-energy",
+      "conclusion": "The two graphs are compared by the sum of absolute common-neighborhood eigenvalues used in the paper.",
+      "definitions": "The common-neighborhood matrix is real Hermitian. Its eigenvalues form a multiset, and energy sums the absolute value of every multiset entry.",
+      "dependencies": "Mathlib supplies the eigenvalues of a finite real Hermitian matrix. The frozen target defines the common-neighborhood matrix and the multiset sum.",
+      "hypotheses": "The finite carrier and symmetry give the full real spectrum, with repeated eigenvalues counted according to multiplicity.",
+      "nonvacuity": "The matrix of a triangle has nonzero off-diagonal entries, so its real symmetric spectrum contains a nonzero eigenvalue.",
+      "quantifiers": "The spectral sum ranges over every eigenvalue of the matrix of the finite graph, once per multiplicity.",
+      "scope_and_credit": "Nath and coauthors define this energy in Section One. Repeating an eigenvalue in the sum gives the same contribution as weighting it by its multiplicity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality permits equality, including a one-component complete graph. With an empty carrier, both sides are energies of the same graph.",
+      "clause": "upper-bound",
+      "conclusion": "The negation of strict excess is a weak upper bound, with the clique union on the left and the same-order complete graph on the right.",
+      "definitions": "CN hyperenergeticity means that the CN energy strictly exceeds the complete-graph energy at the same vertex count.",
+      "dependencies": "The proposition uses the frozen spectral energy definition on both graphs, and the top simple graph is complete on the given type.",
+      "hypotheses": "The paper states Conjecture Three for every finite clique union. The frozen label graph supplies exactly that graph class.",
+      "nonvacuity": "A triangle with an isolated vertex gives distinct graphs for the comparison, while a single clique realizes equality.",
+      "quantifiers": "The weak comparison is universal in the finite vertex type and the component labelling, allowing arbitrary finite families of complete components.",
+      "scope_and_credit": "The upper bound is the conjecture of Nath, Fasfous, Das, and Shang. Ma and Zhang later established it in Proposition Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-order formula gives zero at orders one and two. For order zero the energy is zero by the empty sum.",
+      "clause": "complete-graph-benchmark",
+      "conclusion": "The polynomial gives the value of the benchmark at positive order. The frozen comparison uses that benchmark through the defined energy of the complete graph.",
+      "definitions": "The graph on the right has every edge between distinct vertices and uses the same matrix and spectral energy definitions.",
+      "dependencies": "Lemma One gives the complete-graph formula. The Lean target uses the spectral energy of the top simple graph and its finite carrier.",
+      "hypotheses": "The closed form in Lemma One applies at positive order. The spectral expression is defined for all finite carriers and also handles the empty graph.",
+      "nonvacuity": "The complete graph on three vertices has energy four, providing a nonzero occurrence of the benchmark.",
+      "quantifiers": "The right-hand side is the energy of the actual complete graph for each finite vertex type. The displayed polynomial is for positive order.",
+      "scope_and_credit": "Nath and coauthors cite Alwardi, Soner, and Gutman for the complete-graph value used as the benchmark in Conjecture Three.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "079d33fe0634f1639022c975cf11acaf18f06d4177b9c9694806c3c93aa2b2cd",
+  "repository": "lean4human/L4H-20261212-042944-8CE4-CliqueUnionEnergyAtMostCompleteGraphEnergy",
+  "reviewer_operation": "site-review-ie-huRgThfkkrVsqxLnGo87ASHMraKWsTbzbSJ54jqk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Four, Conjecture Three, covers every finite disjoint union of complete graphs. Section One defines the matrix, energy and strict excess over the complete graph of equal order. The frozen statement represents the components by nonempty label fibres and compares the defined spectral energies in the weak upper-bound direction. Lemma One gives the benchmark at positive order. The empty carrier gives zero on both sides. The target covers the entire comparison posed by the four original authors.",
+  "source_digest": "a7f4ac90ef1b72e1f6a036cd4f30f2f5df31b40beb43fd5914b18c744aa98603",
+  "target_id": "proposition"
+}

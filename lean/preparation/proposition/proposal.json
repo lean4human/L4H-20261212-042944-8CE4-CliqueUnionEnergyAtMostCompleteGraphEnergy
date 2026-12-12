@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $k\\ge 0$, write $G=\\bigsqcup_{i=1}^{k}\\ell_i K_{m_i}$, where $\\ell_i$ and $m_i$ are positive integers for $1\\le i\\le k$, and $\\ell_i K_{m_i}$ is the disjoint union of $\\ell_i$ copies of the complete graph on $m_i$ vertices. Thus $n=\\sum_{i=1}^{k}\\ell_i m_i$. Component orders may repeat, and $K_1$ contributes one isolated vertex.",
+      "id": "clique-union-domain",
+      "lean_fragment": "def wishpoolCliqueUnion {V ι : Type} (f : V → ι) : SimpleGraph V where\n  Adj x y := x ≠ y ∧ f x = f y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be any finite disjoint union of complete graphs and let $n=|V(G)|$.",
+      "id": "vertex-count",
+      "lean_fragment": "  ∀ (V ι : Type) [Fintype V] (f : V → ι),\n    wishpoolCNEnergy (wishpoolCliqueUnion f) ≤ wishpoolCNEnergy (⊤ : SimpleGraph V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The common-neighborhood matrix $C$ has $C_{uu}=0$. For $u\\ne v$, its entry is $C_{uv}=|N_G(u)\\cap N_G(v)|$, where $N_G(u)$ is the set of neighbors of $u$.",
+      "id": "cn-matrix",
+      "lean_fragment": "exact fun i j => if i = j then 0 else\n    ((Finset.univ.filter (fun k => k ≠ i ∧ k ≠ j ∧ g.Adj i k ∧ g.Adj j k)).card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $\\lambda_1,\\ldots,\\lambda_n$ are the real eigenvalues of $C$, counted with multiplicity, then $E_{\\mathrm{cn}}(G)=\\sum_{j=1}^{n}|\\lambda_j|$.",
+      "id": "cn-energy",
+      "lean_fragment": "let spectrum : Multiset ℝ := Finset.univ.val.map\n    (RCLike.ofReal ∘ (wishpoolCNMatrixIsHermitian g).eigenvalues)\n  exact (spectrum.map abs).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Nath and coauthors conjectured that $G$ is not CN-hyperenergetic. Equivalently, its common-neighborhood energy satisfies\n\n$$E_{\\mathrm{cn}}(G)\\le E_{\\mathrm{cn}}(K_n).$$",
+      "id": "upper-bound",
+      "lean_fragment": "  ∀ (V ι : Type) [Fintype V] (f : V → ι),\n    wishpoolCNEnergy (wishpoolCliqueUnion f) ≤ wishpoolCNEnergy (⊤ : SimpleGraph V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 1$, the comparison value is $E_{\\mathrm{cn}}(K_n)=2(n-1)(n-2)$. For the empty graph both energies are zero.",
+      "id": "complete-graph-benchmark",
+      "lean_fragment": "wishpoolCNEnergy (wishpoolCliqueUnion f) ≤ wishpoolCNEnergy (⊤ : SimpleGraph V)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8198753173253991b4cdba0c39136e370638179d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement compares common-neighborhood energy, computed by summing absolute eigenvalues with multiplicity, across all finite clique unions and their same-order complete graphs. It covers isolated vertices and the empty graph.",
+      "credit": "Rajat Kanti Nath, Walaa Nabil Taha Fasfous, Kinkar Chandra Das, and Yilun Shang posed the conjecture in 2021. Haobo Ma and Wenlin Zhang established the upper bound in Proposition Seven, whose formalization is recorded in Trureturing.",
+      "motivation": "Using the complete graph of the same order as a benchmark measures how large common-neighborhood energy can be in graphs with complete connected components.",
+      "statement": "Let $G$ be any finite disjoint union of complete graphs and let $n=|V(G)|$. Nath and coauthors conjectured that $G$ is not CN-hyperenergetic. Equivalently, its common-neighborhood energy satisfies\n\n$$E_{\\mathrm{cn}}(G)\\le E_{\\mathrm{cn}}(K_n).$$\n\nFor $n\\ge 1$, the comparison value is $E_{\\mathrm{cn}}(K_n)=2(n-1)(n-2)$. For the empty graph both energies are zero.",
+      "title": "Nath and coauthors’ conjecture on common-neighborhood energy of disjoint unions of complete graphs"
+    },
+    "zh": {
+      "contribution": "Lean 命题覆盖所有有限完全图不交并。两侧都将共邻域矩阵的特征值按重数取绝对值求和，再比较不交并与同顶点数完全图的能量，涵盖孤立点和空图。",
+      "credit": "Rajat Kanti Nath、Walaa Nabil Taha Fasfous、Kinkar Chandra Das 和 Yilun Shang 于二〇二一年提出该猜想。Haobo Ma 和 Wenlin Zhang 在命题七证明了上界，Trureturing 登记了相应形式化声明。",
+      "motivation": "以同顶点数完全图的共邻域能量为基准，可以衡量每个连通分量都是完全图时，共邻域能量能达到多大。",
+      "statement": "设 $G$ 为任意有限个完全图的不交并，记 $n=|V(G)|$。Nath 等人猜想，$G$ 的共邻域能量至多等于同顶点数完全图的共邻域能量，即\n\n$$E_{\\mathrm{cn}}(G)\\le E_{\\mathrm{cn}}(K_n).$$\n\n当 $n\\ge 1$ 时，比较阈值为 $E_{\\mathrm{cn}}(K_n)=2(n-1)(n-2)$。空图的两侧能量均为零。",
+      "title": "Nath 等人关于完全图不交并的共邻域能量猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-042944-8CE4-CliqueUnionEnergyAtMostCompleteGraphEnergy",
+  "review_scope": {
+    "boundary_cases": "Singleton cliques, repeated clique orders, one clique, and the empty graph are covered. The complete-graph energy is zero at orders zero, one, and two.",
+    "correspondence": {
+      "conclusion": "Every finite clique union has common-neighborhood energy at most that of the complete graph on the same vertex set.",
+      "correspondence": "Labelling each vertex by its component covers the source class. The shared carrier counts all vertices, and the weak inequality expresses the negation of strict excess over the same-order benchmark.",
+      "definitions": "A nonempty label fibre forms a complete graph. The common-neighborhood matrix has zero diagonal and counts shared neighbors off the diagonal. Energy sums the absolute eigenvalues with multiplicity.",
+      "hypotheses": "The vertex set is finite and labellings are arbitrary. Each present complete component has positive order, with any finite multiplicity of a given order.",
+      "reviewer": "site-review-ie-huRgThfkkrVsqxLnGo87ASHMraKWsTbzbSJ54jqk",
+      "scope": "Conjecture Three asks for the upper bound. Lemma One explains the benchmark at positive order. Ma and Zhang’s Proposition Seven also gives a later equality classification.",
+      "source_statement": "Section Four, Conjecture Three, on printed page eleven of Nath, Fasfous, Das, and Shang asks for the common-neighborhood energy bound for every finite disjoint union of complete graphs."
+    },
+    "dependencies": "The target imports Mathlib, defines CN energy directly, and compares it with the energy of the top simple graph. The source reading uses the paper’s Section One definitions, Lemma One and the component notation in Theorem Two.",
+    "domains": "All finite simple graphs whose connected components are complete, represented by finite vertex types and all component labellings. The comparison graph uses the identical vertex carrier.",
+    "nonvacuity": "A constant label realizes equality for a nonempty complete graph. Labelling a triangle and an isolated vertex separately gives a disconnected graph of order four.",
+    "preparer": "site-publication-8198753173253991b4cdba0c39136e370638179d",
+    "reviewer": "site-review-ie-huRgThfkkrVsqxLnGo87ASHMraKWsTbzbSJ54jqk",
+    "source_sha256": "a7f4ac90ef1b72e1f6a036cd4f30f2f5df31b40beb43fd5914b18c744aa98603",
+    "target_digest": "ff40976a5a59f6db646904042762f5075e726e4a1400b42bf4cc3f443f566550"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rajat Kanti Nath",
+      "Walaa Nabil Taha Fasfous",
+      "Kinkar Chandra Das",
+      "Yilun Shang"
+    ],
+    "locator": "Section Four, Conjecture Three, printed page eleven",
+    "path": "README.md",
+    "prior_credit": "Nath, Fasfous, Das, and Shang posed the comparison and computed the energy of clique unions in Theorem Two. Ma and Zhang’s Proposition Seven establishes the bound as well as the energy formula and equality cases. The fixed Trureturing theorem supplies the bound.",
+    "revision": "8198753173253991b4cdba0c39136e370638179d",
+    "sha256": "a7f4ac90ef1b72e1f6a036cd4f30f2f5df31b40beb43fd5914b18c744aa98603"
+  },
+  "source_digest": "a7f4ac90ef1b72e1f6a036cd4f30f2f5df31b40beb43fd5914b18c744aa98603",
+  "sources": {
+    "README.md": {
+      "sha256": "a7f4ac90ef1b72e1f6a036cd4f30f2f5df31b40beb43fd5914b18c744aa98603"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpoolCliqueUnion {V ι : Type} (f : V → ι) : SimpleGraph V where\n  Adj x y := x ≠ y ∧ f x = f y\n  symm := ⟨by\n    intro x y h\n    exact ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨by\n    intro x h\n    exact h.1 rfl⟩\n\nnoncomputable def wishpoolCNMatrix {V : Type} [Fintype V] (g : SimpleGraph V) :\n    Matrix V V ℝ := by\n  classical\n  exact fun i j => if i = j then 0 else\n    ((Finset.univ.filter (fun k => k ≠ i ∧ k ≠ j ∧ g.Adj i k ∧ g.Adj j k)).card : ℝ)\n\nprivate theorem wishpoolCNMatrixIsHermitian {V : Type} [Fintype V] (g : SimpleGraph V) :\n    (wishpoolCNMatrix g).IsHermitian := by\n  classical\n  apply Matrix.IsHermitian.ext\n  intro i j\n  simp [wishpoolCNMatrix, eq_comm, and_comm, and_left_comm]\n\nnoncomputable def wishpoolCNEnergy {V : Type} [Fintype V] (g : SimpleGraph V) : ℝ := by\n  classical\n  let spectrum : Multiset ℝ := Finset.univ.val.map\n    (RCLike.ofReal ∘ (wishpoolCNMatrixIsHermitian g).eigenvalues)\n  exact (spectrum.map abs).sum\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V ι : Type) [Fintype V] (f : V → ι),\n    wishpoolCNEnergy (wishpoolCliqueUnion f) ≤ wishpoolCNEnergy (⊤ : SimpleGraph V)\n",
+    "state": "preparing",
+    "target_digest": "ff40976a5a59f6db646904042762f5075e726e4a1400b42bf4cc3f443f566550"
+  },
+  "target_id": "proposition"
+}

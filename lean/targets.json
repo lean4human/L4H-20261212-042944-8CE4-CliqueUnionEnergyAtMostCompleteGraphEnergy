@@ -24,6 +24,30 @@
           "value": "本猜想以同顶点数的完全图为基准，给出每个连通分量均为完全图时的共邻域能量上界，涵盖含孤立点的图。"
         }
       },
+      "review": {
+        "boundary_cases": "Singleton cliques, repeated clique orders, one clique, and the empty graph are covered. The complete-graph energy is zero at orders zero, one, and two.",
+        "correspondence": {
+          "conclusion": "Every finite clique union has common-neighborhood energy at most that of the complete graph on the same vertex set.",
+          "correspondence": "Labelling each vertex by its component covers the source class. The shared carrier counts all vertices, and the weak inequality expresses the negation of strict excess over the same-order benchmark.",
+          "definitions": "A nonempty label fibre forms a complete graph. The common-neighborhood matrix has zero diagonal and counts shared neighbors off the diagonal. Energy sums the absolute eigenvalues with multiplicity.",
+          "hypotheses": "The vertex set is finite and labellings are arbitrary. Each present complete component has positive order, with any finite multiplicity of a given order.",
+          "reviewer": "site-review-ie-huRgThfkkrVsqxLnGo87ASHMraKWsTbzbSJ54jqk",
+          "scope": "Conjecture Three asks for the upper bound. Lemma One explains the benchmark at positive order. Ma and Zhang’s Proposition Seven also gives a later equality classification.",
+          "source_statement": "Section Four, Conjecture Three, on printed page eleven of Nath, Fasfous, Das, and Shang asks for the common-neighborhood energy bound for every finite disjoint union of complete graphs."
+        },
+        "dependencies": "The target imports Mathlib, defines CN energy directly, and compares it with the energy of the top simple graph. The source reading uses the paper’s Section One definitions, Lemma One and the component notation in Theorem Two.",
+        "domains": "All finite simple graphs whose connected components are complete, represented by finite vertex types and all component labellings. The comparison graph uses the identical vertex carrier.",
+        "evidence": {
+          "audit_sha256": "ef5bde630a26a0448e6e52438b8443e82bc9b6e27a344872760e4a7e70d31506",
+          "owner_pull_request": 1,
+          "proposal_sha256": "079d33fe0634f1639022c975cf11acaf18f06d4177b9c9694806c3c93aa2b2cd"
+        },
+        "nonvacuity": "A constant label realizes equality for a nonempty complete graph. Labelling a triangle and an isolated vertex separately gives a disconnected graph of order four.",
+        "preparer": "site-publication-8198753173253991b4cdba0c39136e370638179d",
+        "reviewer": "site-review-ie-huRgThfkkrVsqxLnGo87ASHMraKWsTbzbSJ54jqk",
+        "source_sha256": "a7f4ac90ef1b72e1f6a036cd4f30f2f5df31b40beb43fd5914b18c744aa98603",
+        "target_digest": "ff40976a5a59f6db646904042762f5075e726e4a1400b42bf4cc3f443f566550"
+      },
       "source": {
         "authors": [
           "Rajat Kanti Nath",
@@ -37,7 +61,7 @@
         "revision": "8198753173253991b4cdba0c39136e370638179d",
         "sha256": "a7f4ac90ef1b72e1f6a036cd4f30f2f5df31b40beb43fd5914b18c744aa98603"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ff40976a5a59f6db646904042762f5075e726e4a1400b42bf4cc3f443f566550"
     }
   }
